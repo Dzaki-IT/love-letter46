@@ -1,0 +1,253 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Surat Cinta Keempat Puluh Enam Untuk Kamuuu Cayanggkuuu 💌</title>
+    <link href="https://fonts.googleapis.com/css2?family=Dancing+Script:wght@600&family=Quicksand:wght@400;500&display=swap" rel="stylesheet">
+    <style>
+        :root {
+            --pink-dark: #fb6f92;
+            --pink-medium: #ff8fab;
+            --pink-light: #ffb3c1;
+            --white: #ffffff;
+            --line-color: #e0e0e0;
+            --margin-line: #ffadad;
+        }
+
+        * { margin: 0; padding: 0; box-sizing: border-box; }
+
+        body {
+            font-family: 'Quicksand', sans-serif;
+            height: 100vh;
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            overflow: hidden;
+            background: #ffe5ec;
+        }
+
+        /* Background Hati Bergerak */
+        .bg-hearts { position: fixed; inset: 0; z-index: -1; pointer-events: none; }
+        .heart-float {
+            position: absolute;
+            color: rgba(251, 111, 146, 0.2);
+            font-size: 20px;
+            animation: floatUp 6s linear infinite;
+        }
+        @keyframes floatUp {
+            0% { transform: translateY(110vh) rotate(0deg); opacity: 1; }
+            100% { transform: translateY(-10vh) rotate(360deg); opacity: 0; }
+        }
+
+        /* Welcome Screen */
+        .welcome-screen {
+            position: fixed;
+            inset: 0;
+            background: rgba(0, 0, 0, 0.9);
+            backdrop-filter: blur(15px);
+            display: flex;
+            flex-direction: column;
+            justify-content: center;
+            align-items: center;
+            z-index: 999;
+            transition: 0.8s ease-in-out;
+        }
+        .welcome-screen.hide { opacity: 0; visibility: hidden; }
+        .welcome-screen h1 { color: white; font-family: 'Dancing Script', cursive; font-size: 2.5rem; margin-bottom: 30px; text-align: center; }
+        .btn-start { padding: 15px 40px; background: var(--pink-dark); color: white; border: none; border-radius: 50px; font-size: 1.2rem; cursor: pointer; box-shadow: 0 5px 20px rgba(251, 111, 146, 0.4); }
+
+        /* Envelope */
+        .envelope-wrapper {
+            position: relative;
+            width: 320px;
+            height: 220px;
+            background: var(--pink-medium);
+            border-radius: 0 0 10px 10px;
+            box-shadow: 0 20px 50px rgba(0,0,0,0.1);
+            cursor: pointer;
+            z-index: 10;
+        }
+
+        /* Kertas Surat dengan Garis Buku */
+        .letter {
+            position: absolute;
+            bottom: 10px;
+            left: 50%;
+            transform: translateX(-50%);
+            width: 90%;
+            height: 90%;
+            background: var(--white);
+            z-index: 2;
+            padding: 40px 30px 30px 50px; /* Padding kiri lebih besar untuk garis margin */
+            border-radius: 5px;
+            transition: 1s cubic-bezier(0.175, 0.885, 0.32, 1.275);
+            overflow: hidden;
+            
+            /* Background Garis Buku */
+            background-image: 
+                linear-gradient(var(--margin-line) 0%, var(--margin-line) 100%), /* Garis margin merah */
+                linear-gradient(var(--line-color) 1px, transparent 1px); /* Garis biru/abu buku */
+            background-size: 2px 100%, 100% 28px; /* Ukuran garis: margin merah 2px, jarak baris 28px */
+            background-position: 40px 0, 0 35px; /* Posisi margin 40px dari kiri */
+            background-repeat: no-repeat, repeat;
+        }
+
+        .flap {
+            position: absolute;
+            top: 0; left: 0;
+            border-left: 160px solid transparent;
+            border-right: 160px solid transparent;
+            border-top: 130px solid var(--pink-dark);
+            transform-origin: top;
+            transition: transform 0.6s ease, z-index 0.2s;
+            z-index: 5;
+        }
+
+        .pocket { position: absolute; bottom: 0; left: 0; width: 100%; height: 100%; z-index: 4; }
+        .pocket::before {
+            content: '';
+            position: absolute;
+            bottom: 0; left: 0;
+            border-left: 160px solid var(--pink-light);
+            border-right: 160px solid var(--pink-light);
+            border-top: 110px solid transparent;
+            border-bottom: 110px solid var(--pink-light);
+            border-radius: 0 0 10px 10px;
+        }
+
+        /* Open State */
+        .envelope-wrapper.open .flap { transform: rotateX(180deg); z-index: 1; }
+        .envelope-wrapper.open .letter {
+            width: 340px;
+            height: 500px;
+            bottom: 50%;
+            transform: translate(-50%, 50%);
+            z-index: 100;
+            overflow-y: auto;
+            box-shadow: 0 30px 60px rgba(0,0,0,0.2);
+        }
+
+        .letter-content { 
+            color: #444; 
+            line-height: 28px; /* Harus sama dengan background-size garis (28px) */
+            font-size: 0.95rem;
+        }
+        .letter-content h2 { 
+            font-family: 'Dancing Script', cursive; 
+            color: var(--pink-dark); 
+            text-align: center;
+            margin-bottom: 15px;
+            line-height: 1.2;
+        }
+        .signature {
+            text-align: right;
+            margin-top: 28px;
+            font-family: 'Dancing Script', cursive;
+            color: var(--pink-dark);
+            font-size: 1.3rem;
+        }
+
+        #canvas { position: fixed; inset: 0; pointer-events: none; z-index: 200; }
+        .hint {
+            position: absolute; bottom: -50px; width: 100%; text-align: center;
+            color: var(--pink-dark); font-weight: bold; animation: bounce 2s infinite;
+        }
+        @keyframes bounce { 0%,100% {transform:translateY(0)} 50% {transform:translateY(-10px)} }
+    </style>
+</head>
+<body>
+
+    <div class="bg-hearts" id="heartContainer"></div>
+    <canvas id="canvas"></canvas>
+
+    <div class="welcome-screen" id="welcome">
+        <h1>Halo Cantik,<br>Ada surat cinta yang keempat puluh enam untuk kamu sayangkuu❤️</h1>
+        <button class="btn-start" onclick="start()">Buka Sekarang yaaa✨</button>
+    </div>
+
+    <div class="envelope-wrapper" id="env" onclick="openSurat()">
+        <div class="flap"></div>
+        <div class="pocket"></div>
+        
+        <div class="letter" id="letter">
+            <div class="letter-content">
+                <h2>Untuk Sayang Aku Yang Paling Cantik Di Dunia❤️</h2>
+                <p>HALOWWWW SAYANGKUUUU, CINTAKUUUU, MANISKUUU, DUNIAKUUU, CANTIKKUUU, IMUTKUUUU, GEMEZZZKUUUUU, SEMESTAKUUU, MALAIKATKUUUU, JIWA RAGAKUUUU. hari ini adalah tanggal 29 november 2026 dan ini adalah love letter yang ke-46 buat kamuu cintakuu 🥰. Maaf ya sayangg lagi-lagi love letternya telatttt heheehe, soalnyaaa lagii sibukk bangetttt, mana nanti ada uas pak jose ituu. tapi aku akan selalu usahain buat nyempetin kok walaupun pembahasannya udah
+                  ngauawor atau gajelas😁.</p>
+                <p>💕</p>
+                <p>Yup seperti tebakan kamu, ini mengenai beberapa hari lalu yang kita putus itu. sebenarnya disana kamu ga sepenuhnya salah kok sayang, memang kayanya aku benar-benar lagi di posisi burnout dan banyak dikejar deadline juga, pada akhirnya aku lagi gabisa berpikir jernih dan jadinya berakhir seperti itu. kalau ditanya aku sedih, sudah pasti aku sedih banget, karena aku bakalan kehilangan rumah pertama  aku, tempat dimana aku bisa pulang dengan nyaman tanpa memikirkan apapun. tapi hal yang aku kagetin itu, disaat aku mulai berpikir apakah aku terburu-buru, yang aku saksikan malah kebalikan yang membuat aku berpikir "kayaknya emang udah benar" aku harap kamu kedepannya gabakal ngelakuin itu lagi ya sayang, karena itu berbekas banget sama aku bahkan sampai saat aku bikin love letter ini malah. aku juga akan mencoba untuk ngelupain itu dan berpikir kalau kamu nunjukkin hal kayak gitu bukan dengan maksud jahat atau sengaja buat 
+                  ngelukain hati aku.</p>
+                <p>💕</p>
+                <p>Aku itu sayang banget sama kamu, aku cinta banget sama kamu, aku ingin bersama kamu selamanya, aku ingin menjalani masa depanku dengan kamu di samping aku, aku selalu tekankan itu ke kamu kan sayang. mungkin kamu merasa semenjak putus dan kamu nunjukkin kayak gitu kemaren aku sedikit berbeda, aku juga ngerasa kok, tapi gatau kenapa mungkin karena aku ngerasa aku sudah kamu hancurin lebih dulu saat kita berantem kemarin. disaat aku memberikan penjelasan yang panjang lebar ke kamu agar kamu mengerti, aku memberikan banyak sudut pandang, dan yang aku dapat itu cuma kamu yang pengen putus dari hubungan ini, aku sekarang sudah mulai beranggapan bahwa aku itu sudah gaada suaranya lagi bagi kamu, aku sudah ga terlalu punya banyak makna bagi kamu, sehingga kamu bisa mengabaikan semua perkataan aku, aku ngerasa aku udah ga dianggap lagi sejak saat itu, dan kamu pasti selalu kesel kan setiap aku ngoceh panjang lebar itu? dan pasti kamu ingin aku berubah. ada satu hal lagi yang aku ingin kamu inget, tolong jangan selalu anggap apa yang sedikit aku lakukan itu jahat ke kamu, dari awal sampai sekarang aku gapernah sama sekali berniat jahat ke kamu, yang aku selalu lakukan itu demi kebaikan kita sayang, termasuk dengan aku menulis love letter seperti ini, itu karena besarnya cintaku 
+                  dan sayangku ke kamu.</p>
+                <p>💕</p>
+                <p>Maaf ya sayang kalau aku jadi membuat kamu merasakan perasaan yang berbeda, tapi aku ingin banget kamu tau perasaan aku itu gimana, aku saat ini merasa kalau aku kayak dulu yang kamu bilang bucin banget itu, emang saat kita berantem kemarin kamu inget kesitu? kamu inget kalau aku bucin terus ke kamu? nggak kan, makanya kamu bisa bilang "kamu kalau udah debat sama aku kayak bukan ngomong sama pacar", karena kamu gapernah anggap perlakuan aku gimana sebelumnya. jadi aku mau kamu juga belajar sayang, belajar ngehargain aku juga, belajar ngehargain dan dengerin aku ketika aku lagi debat atau lagi berargumen sama kamu. aku itu gabutuh di sembah sayang, aku memperlakukan kamu kecintaan seperti itu karena mau dihargain sama kamu, dianggep sama kamu, didenger sama kamu, aku selalu dengerin yang kamu suruh atau ngelakuin apa yang kamu minta itu karena aku 
+                  juga mau sebaliknya, ga lebih.</p>
+                <p>💕</p>
+                <p>Sayangg, aku sama sekali gaada benci kamu, aku sayang banget sama kamu, jadi aku mohon banget sayang, jangan buat lubang yang lebih dalam lagi di hati aku, aku sedang sangat berusaha untuk menutup lubang itu lagi, maaf kalau perlakuan aku agak berbeda ya sayang, perasaan aku akan selalu sama dan bahkan selalu bertambah, tapi yang kamu lakuin kemaren itu bener bener menguras habis, kamu ngebuat aku merasa ga pantes buat dihargain, ga pantes untuk didengarkan, ga pantes untuk diikuti setiap katanya, jadi aku berusaha untuk menghilangkan semua pikiran buruk itu, mungkin dengan bantuan kamu aku bisa dengan cepat menghilangkan pikiran buruk itu sayang, aku selalu butuh kamu. tapi kalau sudah dengan penjelasan aku yang sudah seperti ini dan kamu tetap tidak bisa merasakan rasa sayang aku dan tidak bisa stop berpikir bahwa aku itu jahat, aku sudah gatau lagi harus gimana, semoga kamu sudah bisa merubah itu semua ya sayang, tolong tunjukkin kalau kamu juga cintaku seperti yang kamu bilang dengan cara kamu berubah dan mulai melihat kalau aku itu sayang sama kamu, bukan jahat sama kamu. tolong turunkan ego kamu yang keras 
+                  itu demi aku ya sayangku🥹.</p>
+                <p>💕</p>
+                <p>Aku sangat berterima kasih juga ke kamu sayangku, karena kamu menunjukkan perasaan kamu yang sebenarnya ke aku, sesaat aku benar-benar merasa diinginkan dan dibutuhkan saat itu, hatiku sangat tersentuh dan terharu melihat isi hati kamu yang sebenarnya, semoga kamu seperti itu tidak hanya disaat kita putus aja ya sayang, nggak ada salahnya kok kamu terus kayak gitu didepan aku, aku bakal bahagia banget kalau kamu bisa menyuarakan perasaan sayang dan cinta kamu ke aku. aku harap gaada lagi ya sayang kejadian kayak kemarin, aku pengen banget ketika kita berantem itu kamu ikutin aku, kita selesaiin sama-sama, bukan cuma putus jalan keluarnya, ketika aku lakuin saran dari kamu malah jadinya seperti kemarin dan itu adalah hal yang selalu aku hindari agar tidak terjadi setiap kita bertengkar. mau gimanapun juga kamulah satu-satunya di hatiku sayang, aku cinta banget sama kamu. Terimakasih ya sayang udah selalu mau baca love letter dari aku, semoga kamu ga bosen-bosen ya bacanya. i love you so much more than anything in this world sayangg❤️❤️. Tidak ada tempat pulang senyaman kamu sayaangku❤️.  aku benar-benar cinta dan sayang sama kamu sayangku, rasa cintaku ke kamu selalu sama sayang, tidak ada hari dimana aku lost interest dan berhenti mencintai kamu atau 
+                  hilangnya excited dalam diri aku❤️❤️.</p>
+                <div class="signature">Aku Sayang Kamu Selamanya,<br>Sulthon 💖</div>
+            </div>
+        </div>
+        <div class="hint">Klik Amplopnya Cayangkuuu👆</div>
+    </div>
+
+    <audio id="lagu" loop><source src="love.mp3" type="audio/mpeg"></audio>
+
+    <script>
+        function createHearts() {
+            const container = document.getElementById('heartContainer');
+            const heart = document.createElement('div');
+            heart.className = 'heart-float';
+            heart.innerHTML = ['❤️','💖','💕','💗'][Math.floor(Math.random()*4)];
+            heart.style.left = Math.random() * 100 + 'vw';
+            heart.style.animationDuration = (Math.random() * 3 + 3) + 's';
+            container.appendChild(heart);
+            setTimeout(() => heart.remove(), 6000);
+        }
+        setInterval(createHearts, 500);
+
+        function start() {
+            document.getElementById('welcome').classList.add('hide');
+            document.getElementById('lagu').play().catch(() => {});
+        }
+
+        function openSurat() {
+            const env = document.getElementById('env');
+            if(!env.classList.contains('open')) {
+                env.classList.add('open');
+                setTimeout(confetti, 500);
+            }
+        }
+
+        const canvas = document.getElementById('canvas');
+        const ctx = canvas.getContext('2d');
+        let pts = [];
+        function confetti() {
+            for(let i=0; i<50; i++) {
+                pts.push({
+                    x: window.innerWidth/2, y: window.innerHeight/2,
+                    vx: (Math.random()-0.5)*12, vy: (Math.random()-0.5)*12,
+                    size: Math.random()*5+2, life: 1
+                });
+            }
+        }
+        function draw() {
+            canvas.width = window.innerWidth; canvas.height = window.innerHeight;
+            ctx.clearRect(0,0,canvas.width,canvas.height);
+            pts.forEach((p,i) => {
+                p.x+=p.vx; p.y+=p.vy; p.life-=0.02;
+                ctx.fillStyle = `rgba(251,111,146,${p.life})`;
+                ctx.beginPath(); ctx.arc(p.x, p.y, p.size, 0, Math.PI*2); ctx.fill();
+                if(p.life<=0) pts.splice(i,1);
+            });
+            requestAnimationFrame(draw);
+        }
+        draw();
+    </script>
+</body>
+</html>
